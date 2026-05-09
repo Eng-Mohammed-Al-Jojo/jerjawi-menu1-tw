@@ -77,7 +77,7 @@ export const useOrderNotifications = (limit: number = 20) => {
 
         const title = `طلب جديد 🛎️`;
         const options = {
-            body: `طلب رقم ${order.orderId}\nالعميل: ${order.customer?.name}\nالإجمالي: ${order.totalPrice}₪`,
+            body: `طلب رقم ${order.orderId}\nالعميل: ${order.customer?.name}\nالإجمالي: ${order.totalAmount}₪`,
             icon: "/logo.png",
             tag: order.id,
             silent: true

@@ -13,7 +13,7 @@ type Step = "SELECT" | "FORM" | "CONFIRM" | "RESULT";
 
 interface PaymentFlowProps {
     methods: PaymentMethod[];
-    totalPrice: number;
+    totalAmount: number;
     items: any[];
     selectedMethod: PaymentMethod | null;
     onSelectMethod: (method: PaymentMethod | null) => void;
@@ -25,7 +25,7 @@ interface PaymentFlowProps {
 }
 
 export default function PaymentFlow({
-    methods, totalPrice, items, selectedMethod, onSelectMethod,
+    methods, totalAmount, items, selectedMethod, onSelectMethod,
     paymentRecord, submitting, onSubmit, onResetRecord, onTrackOrder
 }: PaymentFlowProps) {
     const { t, i18n } = useTranslation();
@@ -242,7 +242,7 @@ export default function PaymentFlow({
                             </div>
                             <div className="pt-3 border-t border-gray-100 flex justify-between items-center">
                                 <span className="text-xs font-black text-gray-500">{t('common.total')}</span>
-                                <span className="text-2xl font-black text-primary">{totalPrice}₪</span>
+                                <span className="text-2xl font-black text-primary">{totalAmount}₪</span>
                             </div>
                         </div>
 

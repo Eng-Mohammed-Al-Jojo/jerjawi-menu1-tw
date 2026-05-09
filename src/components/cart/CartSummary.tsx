@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 
 export default function CartSummary() {
-    const { totalPrice, items } = useCart();
+    const { totalAmount, items } = useCart();
     const { t } = useTranslation();
 
     if (items.length === 0) return null;
@@ -25,7 +25,7 @@ export default function CartSummary() {
                     </span>
                     <div className="flex items-center gap-1.5">
                         <span className="text-3xl font-black tracking-tighter">
-                            {totalPrice}
+                            {totalAmount}
                         </span>
                         <TbCurrencyShekel size={24} className="opacity-80" />
                     </div>

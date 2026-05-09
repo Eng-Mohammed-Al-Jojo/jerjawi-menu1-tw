@@ -262,10 +262,10 @@ export default function OrderDetailsDrawer({ order, isOpen, onClose }: Props) {
                                         <div key={idx} className="p-5 flex justify-between items-center group hover:bg-white transition-all">
                                             <div className="flex items-center gap-5">
                                                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-black text-sm shadow-sm border border-primary/10">
-                                                    {item.qty}×
+                                                    {item.quantity}×
                                                 </div>
                                                 <span className="text-base font-bold text-gray-900 leading-tight">
-                                                    {isRtl ? item.nameAr : item.nameEn || item.nameAr}
+                                                    {item.name || item.name}
                                                 </span>
                                             </div>
                                             <span className="text-base font-black text-primary tracking-tight">
@@ -281,7 +281,7 @@ export default function OrderDetailsDrawer({ order, isOpen, onClose }: Props) {
                                 <div className="flex justify-between items-baseline">
                                     <span className="text-xs font-black uppercase tracking-[0.2em] text-primary/60">{t('common.total')}</span>
                                     <div className="text-right">
-                                        <div className="text-5xl font-black text-primary tracking-tighter leading-none">{order.totalPrice}<span className="text-lg ml-1 opacity-50">₪</span></div>
+                                        <div className="text-5xl font-black text-primary tracking-tighter leading-none">{order.totalAmount}<span className="text-lg ml-1 opacity-50">₪</span></div>
                                         <div className={`text-[11px] font-black uppercase mt-2 tracking-widest ${order.paymentStatus === 'paid' ? 'text-emerald-600' : 'text-secondary'}`}>
                                             {order.paymentStatus === 'paid' ? t('admin.paid') : t('admin.unpaid')}
                                         </div>

@@ -25,7 +25,7 @@ interface OrderSettings {
 }
 
 export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-    const { items, totalPrice, clearCart, orderId, updateOrderId, isFullTrackingOpen, setIsFullTrackingOpen, orderSession, saveOrderSession } = useCart();
+    const { items, totalAmount, clearCart, orderId, updateOrderId, isFullTrackingOpen, setIsFullTrackingOpen, orderSession, saveOrderSession } = useCart();
     const { t, i18n } = useTranslation();
     const isRtl = i18n.language === 'ar';
 
@@ -186,8 +186,15 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
             if (isWaMode) {
                 await OrderService.createOrder({
                     orderId: orderIdStr, customer: customerData,
-                    items: items.map(i => ({ id: i.id, nameAr: (i as any).nameAr || i.name, qty: i.qty, selectedPriceType: i.selectedPriceType || "dineIn", price: i.selectedPrice, total: i.selectedPrice * i.qty })),
-                    totalPrice, orderType: type, paymentStatus: "unpaid",
+                    items: items.map(i => ({ 
+                        id: i.id, 
+                        name: (i as any).nameAr || i.name, 
+                        quantity: i.qty, 
+                        selectedPriceType: i.selectedPriceType, 
+                        price: i.selectedPrice, 
+                        total: i.selectedPrice * i.qty 
+                    })),
+                    totalAmount: totalAmount, orderType: type, paymentStatus: "unpaid",
                     status: "archived", source: "whatsapp", tracked: false, excludedFromReports: true
                 }, orderIdStr);
                 const phone = type === "in" ? orderSettings?.inPhone : orderSettings?.outPhone;
@@ -210,8 +217,15 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
 
             const cleanId = await OrderService.createOrder({
                 orderId: orderIdStr, customer: customerData,
-                items: items.map(i => ({ id: i.id, nameAr: (i as any).nameAr || i.name, qty: i.qty, selectedPriceType: i.selectedPriceType || "dineIn", price: i.selectedPrice, total: i.selectedPrice * i.qty })),
-                totalPrice, orderType: type, paymentStatus: "unpaid",
+                items: items.map(i => ({ 
+                    id: i.id, 
+                    name: (i as any).nameAr || i.name, 
+                    quantity: i.qty, 
+                    selectedPriceType: i.selectedPriceType, 
+                    price: i.selectedPrice, 
+                    total: i.selectedPrice * i.qty 
+                })),
+                totalAmount: totalAmount, orderType: type, paymentStatus: "unpaid",
                 status: "pending", source: "dashboard", tracked: true, excludedFromReports: false
             }, orderIdStr);
 
@@ -268,7 +282,7 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                 receiverAccountNumber: method.details || null,
                 senderBankOrWallet: formData.senderBankOrWallet || (formData as any).transactionReference || null,
                 notes: formData.notes || "",
-                amount: Number(totalPrice),
+                amount: Number(totalAmount),
             });
 
             setPaymentRecord(record);
@@ -347,7 +361,7 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                                     {stepTitle}
                                 </h2>
                                 <p className="text-primary text-[11px] font-black uppercase tracking-[0.2em] mt-1 opacity-60">
-                                    {items.length} {t('common.items')} • {totalPrice}₪
+                                    {items.length} {t('common.items')} • {totalAmount}₪
                                 </p>
                             </div>
                         </div>
@@ -417,7 +431,7 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                                                     <div className="space-y-1">
                                                         <span className="text-gray-400 text-[10px] font-black uppercase tracking-[0.2em]">{t('common.total')}</span>
                                                         <div className="flex items-baseline gap-1">
-                                                            <span className="text-4xl font-black text-primary">{totalPrice}</span>
+                                                            <span className="text-4xl font-black text-primary">{totalAmount}</span>
                                                             <span className="text-lg font-black text-primary/50">₪</span>
                                                         </div>
                                                     </div>
@@ -459,7 +473,7 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                                 >
                                     <PaymentFlow
                                         methods={paymentMethods}
-                                        totalPrice={totalPrice}
+                                        totalAmount={totalAmount}
                                         items={items}
                                         selectedMethod={selectedMethod}
                                         onSelectMethod={setSelectedMethod}
@@ -486,7 +500,7 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                             >
                                 <span className="tracking-tight">{t('common.order_now')}</span>
                                 <div className="flex items-center gap-4">
-                                    <span className="text-2xl font-black">{totalPrice}₪</span>
+                                    <span className="text-2xl font-black">{totalAmount}₪</span>
                                     <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
                                         <FiArrowRight className={isRtl ? "rotate-180" : ""} size={20} />
                                     </div>

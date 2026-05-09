@@ -6,7 +6,7 @@ import { useCart } from "../../context/CartContext";
 import { useMenuStore } from "../../store/useMenuStore";
 import type { Item } from "./Menu";
 import { toast } from "react-hot-toast";
-import { getItemOrderPermissions, getMenuPricesForType, type PriceType } from "../../utils/priceUtils";
+import { getMenuPricesForType } from "../../utils/priceUtils";
 
 interface Props {
   item: Item | null;
@@ -18,7 +18,7 @@ interface Props {
 export default function ItemModal({ item, isOpen, onClose, orderSystem = true }: Props) {
   const { t } = useTranslation();
   const { addItem } = useCart();
-  const { selectedOrderMode, orderModesConfig } = useMenuStore();
+  const { selectedOrderMode } = useMenuStore();
 
   const [quantity, setQuantity] = useState(1);
   const [selectedPriceIndex, setSelectedPriceIndex] = useState(0);
@@ -41,17 +41,15 @@ export default function ItemModal({ item, isOpen, onClose, orderSystem = true }:
   if (!item) return null;
 
   const priceOptions = getMenuPricesForType(item, selectedOrderMode);
-  const hasMultiplePrices = priceOptions.length > 1;
-  const itemOrderPermissions = getItemOrderPermissions(item, orderModesConfig);
   const selectedPriceOption = priceOptions[selectedPriceIndex] || priceOptions[0];
   const displayedPrices = priceOptions.map((option) => option.price).join(", ");
 
   const itemName = item.nameAr || item.name || "";
-  const isCurrentTabOrderingEnabled = orderSystem && itemOrderPermissions[selectedOrderMode];
+  const isCurrentTabOrderingEnabled = orderSystem;
 
-  const commitAdd = (price: number, priceType: PriceType) => {
+  const commitAdd = (price: number) => {
     if (!isCurrentTabOrderingEnabled) return;
-    addItem(item, price, quantity, priceType);
+    addItem(item, price, quantity);
     toast.success(t("common.added_to_cart") || "Added to cart!");
     onClose();
     setQuantity(1);
@@ -59,7 +57,7 @@ export default function ItemModal({ item, isOpen, onClose, orderSystem = true }:
 
   const handleAdd = () => {
     if (selectedPriceOption) {
-      commitAdd(selectedPriceOption.price, selectedPriceOption.type);
+      commitAdd(selectedPriceOption.price);
     }
   };
 
@@ -107,16 +105,15 @@ export default function ItemModal({ item, isOpen, onClose, orderSystem = true }:
             {/* Content Body */}
             <div className="p-8 sm:p-10 -mt-12 relative bg-(--menu-card-bg) rounded-t-[3rem] flex-1 overflow-y-auto custom-scrollbar">
               <div className="space-y-6 pb-4">
+                {/* Price Display */}
                 <div className="flex justify-between items-start gap-4">
                   <div className="space-y-1">
                     <h2 className="text-2xl sm:text-3xl font-bold text-(--menu-text) tracking-tight">
                       {itemName}
                     </h2>
-
                   </div>
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <div className="flex items-center gap-1 rounded-full bg-(--menu-surface) border border-(--menu-border) px-3 py-1">
-
                       <span className="text-lg font-black text-(--menu-primary-800)">{displayedPrices || "—"}</span>
                       <small className="text-xs opacity-70">₪</small>
                     </div>
@@ -125,7 +122,8 @@ export default function ItemModal({ item, isOpen, onClose, orderSystem = true }:
 
                 <div className="h-px w-full bg-(--menu-border)" />
 
-                {hasMultiplePrices && (
+                {/* Multiple Prices (if any within takeaway mode) */}
+                {priceOptions.length > 1 && (
                   <div className="space-y-3">
                     <span className="text-xs font-black text-(--menu-text) uppercase tracking-widest">
                       {t("menu.choose_price") || "اختر السعر"}
@@ -176,7 +174,7 @@ export default function ItemModal({ item, isOpen, onClose, orderSystem = true }:
             </div>
 
             {/* Fixed Footer */}
-            {isCurrentTabOrderingEnabled && (
+            {orderSystem && (
               <div className="p-6 sm:p-8 bg-(--menu-card-bg) border-t border-(--menu-border) shrink-0">
                 <motion.button
                   whileHover={{ scale: 1.02 }}

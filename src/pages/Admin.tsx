@@ -265,11 +265,12 @@ export default function Admin() {
 
   const updateItem = async () => {
     if (!editItemId) return;
+    const price = editItemValues.priceTw?.trim() || "0";
     await update(ref(db, `items/${editItemId}`), {
       nameAr: editItemValues.itemNameAr,
       ingredientsAr: normalizeIngredients(editItemValues.itemIngredientsAr || ""),
-      price: editItemValues.itemPrice,
-      priceTw: editItemValues.priceTw?.trim() !== "" ? editItemValues.priceTw : null,
+      price: price,
+      priceTw: price,
       categoryId: editItemValues.selectedCategory,
       subcategoryId: editItemValues.selectedSubcategory || null,
     });

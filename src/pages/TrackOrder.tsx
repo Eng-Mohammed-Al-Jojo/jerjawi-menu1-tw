@@ -285,7 +285,7 @@ export default function TrackOrderPage() {
                         </div>
                         <div className="mt-6 pt-6 border-t border-(--border-color) flex justify-between items-center">
                             <span className="font-black text-(--text-main) uppercase text-sm tracking-widest">{t('common.total')}</span>
-                            <span className="text-3xl font-black text-primary">{order.totalPrice}₪</span>
+                            <span className="text-3xl font-black text-primary">{order.totalAmount}₪</span>
                         </div>
                     </motion.div>
                 </div>

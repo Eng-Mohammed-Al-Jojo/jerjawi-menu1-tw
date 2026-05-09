@@ -12,16 +12,16 @@ export const calculateStats = (orders: Order[]) => {
     const thisWeek = { start: startOfWeek(now), end: endOfWeek(now) };
     const thisMonth = { start: startOfMonth(now), end: endOfMonth(now) };
 
-    const getPrice = (totalPrice: number | string): number => {
-        if (typeof totalPrice === "number") return totalPrice;
-        const price = parseFloat(totalPrice.replace(/[^\d.]/g, ""));
+    const getPrice = (amount: number | string): number => {
+        if (typeof amount === "number") return amount;
+        const price = parseFloat(amount.replace(/[^\d.]/g, ""));
         return isNaN(price) ? 0 : price;
     };
 
     const getRevenue = (filtered: Order[]) => 
         filtered
             .filter(o => o.status !== "cancelled" && !o.excludedFromReports)
-            .reduce((acc, o) => acc + getPrice(o.totalPrice), 0);
+            .reduce((acc, o) => acc + getPrice(o.totalAmount), 0);
 
     const filterByInterval = (interval: { start: Date; end: Date }) => 
         orders.filter(o => {
@@ -68,9 +68,9 @@ export const calculateStats = (orders: Order[]) => {
 };
 
 export const getChartData = (orders: Order[]) => {
-    const getPrice = (totalPrice: number | string): number => {
-        if (typeof totalPrice === "number") return totalPrice;
-        const price = parseFloat(totalPrice.replace(/[^\d.]/g, ""));
+    const getPrice = (amount: number | string): number => {
+        if (typeof amount === "number") return amount;
+        const price = parseFloat(amount.replace(/[^\d.]/g, ""));
         return isNaN(price) ? 0 : price;
     };
 
@@ -82,7 +82,7 @@ export const getChartData = (orders: Order[]) => {
         .filter(o => o.status !== "cancelled" && !o.excludedFromReports)
         .forEach(o => {
             const hour = getHours(new Date(o.createdAt));
-            hours[hour].sales += getPrice(o.totalPrice);
+            hours[hour].sales += getPrice(o.totalAmount);
         });
 
     // 2. Sales Trend (Last 7 days)
@@ -102,7 +102,7 @@ export const getChartData = (orders: Order[]) => {
         }));
         day.revenue = dayOrders
             .filter(o => o.status !== "cancelled" && !o.excludedFromReports)
-            .reduce((acc, o) => acc + getPrice(o.totalPrice), 0);
+            .reduce((acc, o) => acc + getPrice(o.totalAmount), 0);
     });
 
     return {

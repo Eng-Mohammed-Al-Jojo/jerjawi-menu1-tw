@@ -136,7 +136,7 @@ const OrderSection: React.FC<Props> = ({ orders }) => {
                                                 {getStatusName(order.status || "pending")}
                                             </div>
                                             <div className="text-3xl font-black text-primary tracking-tighter whitespace-nowrap">
-                                                {order.totalPrice}<span className="text-sm font-bold opacity-40 ml-1">₪</span>
+                                                {order.totalAmount}<span className="text-sm font-bold opacity-40 ml-1">₪</span>
                                             </div>
                                             <div className={`text-gray-300 transition-transform duration-500 ${isOpen ? "rotate-180 text-primary" : ""}`}>
                                                 <FaChevronDown size={20} />
@@ -188,13 +188,11 @@ const OrderSection: React.FC<Props> = ({ orders }) => {
                                                             </h4>
                                                             <div className="bg-white p-6 rounded-4xl border border-gray-100 shadow-soft divide-y divide-gray-50">
                                                                 {order.items.map((item: any, i: number) => {
-                                                                    const itemName = isRtl
-                                                                        ? (item.nameAr || item.nameEn || item.name)
-                                                                        : (item.nameEn || item.nameAr || item.name);
+                                                                    const itemName = item.name || item.nameAr || item.nameEn;
                                                                     return (
                                                                         <div key={i} className="flex justify-between py-4 text-sm group hover:bg-gray-50/50 transition-colors">
                                                                             <span className="font-bold text-gray-800">
-                                                                                <span className="text-primary font-black mr-3 bg-primary/5 px-3 py-1 rounded-xl border border-primary/10">{item.qty}×</span> {itemName}
+                                                                                <span className="text-primary font-black mr-3 bg-primary/5 px-3 py-1 rounded-xl border border-primary/10">{item.quantity}×</span> {itemName}
                                                                             </span>
                                                                             <span className="font-black text-gray-900 text-base">{item.total}<span className="text-xs opacity-40 ml-0.5">₪</span></span>
                                                                         </div>

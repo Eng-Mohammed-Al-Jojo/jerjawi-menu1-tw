@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FiShoppingCart } from "react-icons/fi";
 import { useMenuStore } from "../../store/useMenuStore";
-import { getItemOrderPermissions, getMenuPricesForType } from "../../utils/priceUtils";
+import { getMenuPricesForType } from "../../utils/priceUtils";
 
 interface Props {
   item: Item;
@@ -16,20 +16,17 @@ interface Props {
 
 const ItemRow = React.memo(({ item, orderSystem, onClick }: Props) => {
   const { t } = useTranslation();
-  const { selectedOrderMode, orderModesConfig } = useMenuStore();
+  const { selectedOrderMode } = useMenuStore();
 
   // ── Price normalization ────────────────────────────────────────
   const priceOptions = getMenuPricesForType(item, selectedOrderMode);
-  const itemOrderPermissions = getItemOrderPermissions(item, orderModesConfig);
 
   // ── Guards ────────────────────────────────────────────────────
   const unavailable = item.visible === false;
   const itemName = item.nameAr || item.name || "";
   const description = item.ingredientsAr || item.ingredients || "";
 
-  const isCurrentTabOrderingEnabled = itemOrderPermissions[selectedOrderMode];
-
-  const canOrder = !unavailable && orderSystem && isCurrentTabOrderingEnabled;
+  const canOrder = !unavailable && orderSystem;
 
   const handleOrderClick = useCallback(
     (e: React.MouseEvent) => {
@@ -87,7 +84,6 @@ const ItemRow = React.memo(({ item, orderSystem, onClick }: Props) => {
           <div className="flex flex-col items-end gap-1">
             {priceOptions.length > 0 ? (
               <div className="flex items-center gap-1 rounded-full bg-(--menu-surface) border border-(--menu-border) px-2.5 py-1">
-
                 <span className="text-(--menu-primary-800) font-black text-sm leading-none">
                   {priceOptions.map((option) => option.price).join(", ")}
                 </span>

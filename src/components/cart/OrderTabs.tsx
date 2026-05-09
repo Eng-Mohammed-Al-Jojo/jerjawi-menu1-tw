@@ -19,7 +19,7 @@ interface OrderTabsProps {
 }
 
 export default function OrderTabs({ onConfirm, firstInputRef, disableSend, orderSettings, submitting }: OrderTabsProps) {
-    const { items, totalPrice } = useCart();
+    const { items, totalAmount } = useCart();
     const { t, i18n } = useTranslation();
     const isRtl = i18n.language === 'ar';
 
@@ -59,14 +59,13 @@ export default function OrderTabs({ onConfirm, firstInputRef, disableSend, order
         const timeStr = now.toLocaleTimeString(isRtl ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" });
         const list = items.map(i => {
             const nm = isRtl ? (i as any).nameAr || i.name : (i as any).nameEn || i.name;
-            const priceLabel = i.selectedPriceType === "takeaway" ? "TW" : "DIN";
-            return `🔹 ${i.qty} × ${nm} (${priceLabel}) → ${i.selectedPrice * i.qty}₪`;
+            return `🔹 ${i.qty} × ${nm} → ${i.selectedPrice * i.qty}₪`;
         }).join("\n");
 
         if (tab === "in") {
-            return `✨ *${t('common.dine_in')}* ✨\n========================\n${list}\n========================\n💰 *${t('common.total')}:* ${totalPrice}₪\n========================\n\n👤 *${t('whatsapp.customer_name')}:* ${form.name}\n🍽️ *${t('whatsapp.table_number')}:* ${form.table}\n📝 *${t('whatsapp.notes')}:* ${form.notes || "—"}\n\n⏰ *${t('whatsapp.time')}:* ${timeStr}\n📅 *${t('whatsapp.date')}:* ${dateStr}\n\n💵 ${t('whatsapp.payment_cashier')}\n========================`;
+            return `✨ *${t('common.dine_in')}* ✨\n========================\n${list}\n========================\n💰 *${t('common.total')}:* ${totalAmount}₪\n========================\n\n👤 *${t('whatsapp.customer_name')}:* ${form.name}\n🍽️ *${t('whatsapp.table_number')}:* ${form.table}\n📝 *${t('whatsapp.notes')}:* ${form.notes || "—"}\n\n⏰ *${t('whatsapp.time')}:* ${timeStr}\n📅 *${t('whatsapp.date')}:* ${dateStr}\n\n💵 ${t('whatsapp.payment_cashier')}\n========================`;
         }
-        return `✨ *${t('common.takeaway')}* ✨\n========================\n${list}\n========================\n\n💰 *${t('common.total')}:* ${totalPrice}₪\n👤 *${t('whatsapp.customer_name')}:* ${form.name}\n📱 *${t('whatsapp.phone_number')}:* ${form.phone}\n🏠 *${t('whatsapp.address')}:* ${form.address}\n📝 *${t('whatsapp.notes')}:* ${form.notes || "—"}\n\n⏰ *${t('whatsapp.time')}:* ${timeStr}\n📅 *${t('whatsapp.date')}:* ${dateStr}\n\n💵 ${t('whatsapp.payment_delivery')}\n========================`;
+        return `✨ *${t('common.takeaway')}* ✨\n========================\n${list}\n========================\n\n💰 *${t('common.total')}:* ${totalAmount}₪\n👤 *${t('whatsapp.customer_name')}:* ${form.name}\n📱 *${t('whatsapp.phone_number')}:* ${form.phone}\n🏠 *${t('whatsapp.address')}:* ${form.address}\n📝 *${t('whatsapp.notes')}:* ${form.notes || "—"}\n\n⏰ *${t('whatsapp.time')}:* ${timeStr}\n📅 *${t('whatsapp.date')}:* ${dateStr}\n\n💵 ${t('whatsapp.payment_delivery')}\n========================`;
     };
 
     const submit = () => {

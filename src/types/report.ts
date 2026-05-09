@@ -14,7 +14,7 @@ export interface CompletedOrderReport {
     customerAddress?: string;
     orderType: OrderType;          // "in" | "out"
     orderItems: OrderItem[];
-    totalPrice: number;
+    totalAmount: number;
     /**
      * نوع الدفع:
      * - "cash"      → دفع نقدي مباشر (تشييك من لوحة الطلبات)

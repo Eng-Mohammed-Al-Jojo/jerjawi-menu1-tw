@@ -9,6 +9,7 @@ import { FaCommentDots } from "react-icons/fa";
 import FeedbackModal from "./FeedbackModal";
 
 import { MenuService } from "../../services/menuService";
+import { useMenuStore } from "../../store/useMenuStore";
 
 const pageVariants = {
   initial: { opacity: 0 },
@@ -75,15 +76,15 @@ type LoadingPhase = "loading" | "skeleton" | "ready";
 const MIN_LOADING_TIME = 2000;
 const SKELETON_DURATION = 600;
 
-export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItemsChange, orderSystem: initialOrderSystem, onItemClick, onDetailsClick }: Props) {
+export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItemsChange, onItemClick, onDetailsClick }: Props) {
   const { t } = useTranslation();
-
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [phase, setPhase] = useState<LoadingPhase>("loading");
-  const [orderSystem, setOrderSystem] = useState<boolean>(initialOrderSystem ?? true);
+
+  const { orderSystem, setOrderSystem: setStoreOrderSystem } = useMenuStore();
   const [searchTerm, setSearchTerm] = useState("");
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
 
@@ -105,7 +106,7 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
         setCategories(data.categories);
         setSubcategories(data.subcategories);
         setItems(data.items);
-        setOrderSystem(data.orderSystem);
+        setStoreOrderSystem(data.orderSystem);
 
         const wasLoaded = sessionStorage.getItem("menu_orca_initial_load");
         const elapsed = Date.now() - startTime.current;
@@ -127,7 +128,7 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
           setCategories(freshData.categories);
           setSubcategories(freshData.subcategories);
           setItems(freshData.items);
-          setOrderSystem(freshData.orderSystem);
+          setStoreOrderSystem(freshData.orderSystem);
         });
       } catch (err) {
         console.error("Menu load failed:", err);
@@ -143,7 +144,7 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
       isMounted.current = false;
       unsubscribe?.();
     };
-  }, [onLoadingChange]);
+  }, [onLoadingChange, setStoreOrderSystem]);
 
   /* ================= Derived Data (Optimized) ================= */
   const featuredItems = useMemo(() =>

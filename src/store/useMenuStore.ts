@@ -11,8 +11,10 @@ interface OrderModesConfig {
 interface MenuState {
   selectedOrderMode: OrderMode;
   orderModesConfig: OrderModesConfig;
+  orderSystem: boolean;
   setOrderMode: (mode: OrderMode) => void;
   setOrderModesConfig: (config: OrderModesConfig) => void;
+  setOrderSystem: (enabled: boolean) => void;
   getEffectiveOrderMode: () => OrderMode;
 }
 
@@ -24,8 +26,15 @@ export const useMenuStore = create<MenuState>()(
         dineInEnabled: false,
         takeawayEnabled: true,
       },
-      setOrderMode: (mode) => set({ selectedOrderMode: mode }),
-      setOrderModesConfig: (config) => set({ orderModesConfig: config }),
+      orderSystem: true,
+      setOrderMode: (_mode) => set({ selectedOrderMode: 'takeaway' }), // Force takeaway
+      setOrderModesConfig: (_config) => set({ 
+        orderModesConfig: { 
+          dineInEnabled: false, 
+          takeawayEnabled: true 
+        } 
+      }), // Force takeaway only
+      setOrderSystem: (enabled) => set({ orderSystem: enabled }),
       getEffectiveOrderMode: () => {
         return 'takeaway';
       }

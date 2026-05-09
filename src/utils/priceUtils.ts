@@ -41,38 +41,31 @@ export function getMenuPriceOptions(item: { price?: unknown; priceTw?: unknown }
 
 export function getMenuPricesForType(
   item: { price?: unknown; priceTw?: unknown },
-  type: PriceType
+  _type: PriceType // Parameter ignored
 ): MenuPriceOption[] {
-  // Force takeaway as priority, but use standard price as fallback if priceTw is empty
+  // Always use takeaway prices, but use standard price as fallback if priceTw is empty
   const takeawayPrices = toSafeNumberList(item.priceTw);
   const dineInPrices = toSafeNumberList(item.price);
 
-  const prices = type === "takeaway" 
-    ? (takeawayPrices.length > 0 ? takeawayPrices : dineInPrices)
-    : dineInPrices;
+  const prices = takeawayPrices.length > 0 ? takeawayPrices : dineInPrices;
+  const label = "TW";
 
-  const label = type === "takeaway" ? "TW" : "DIN";
-
-  return prices.map((price) => ({ type, label, price }));
+  return prices.map((price) => ({ type: "takeaway", label, price }));
 }
 
 export function isPriceTypeEnabled(
   type: PriceType,
-  config: { dineInEnabled: boolean; takeawayEnabled: boolean } | Record<PriceType, boolean>
+  _config: any // Ignored
 ) {
-  if ("dineIn" in config) {
-    return config[type];
-  }
-
-  return type === "takeaway" ? config.takeawayEnabled : config.dineInEnabled;
+  return type === "takeaway";
 }
 
 export function getItemOrderPermissions(
-  item: { dineInOrderEnabled?: boolean; takeawayOrderEnabled?: boolean },
-  config: { dineInEnabled: boolean; takeawayEnabled: boolean }
+  _item: any, // Ignored
+  _config: any // Ignored
 ): Record<PriceType, boolean> {
   return {
     dineIn: false, // Always disabled
-    takeaway: item.takeawayOrderEnabled ?? config.takeawayEnabled,
+    takeaway: true, // Always enabled for takeaway only system
   };
 }

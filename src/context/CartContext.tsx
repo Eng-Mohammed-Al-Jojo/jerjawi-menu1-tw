@@ -15,7 +15,7 @@ export interface CartItem extends Item {
 export interface ActiveOrderState {
     items: CartItem[];
     totalItems: number;
-    totalPrice: number;
+    totalAmount: number;
     orderId: string | null;
     status?: "active" | "closed";
 }
@@ -37,7 +37,7 @@ interface CartContextType {
     removeItem: (priceKey: string) => void;
     clearCart: () => void;
     totalItems: number;
-    totalPrice: number;
+    totalAmount: number;
     orderId: string | null;
     updateOrderId: (id: string | null) => void;
     isFullTrackingOpen: boolean;
@@ -176,7 +176,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
 
     /* مجموع السعر */
-    const totalPrice = useMemo(
+    const totalAmount = useMemo(
         () =>
             items.reduce(
                 (sum, i) => sum + i.selectedPrice * i.qty,
@@ -191,7 +191,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             const stateToSave: ActiveOrderState = {
                 items,
                 totalItems,
-                totalPrice,
+                totalAmount,
                 orderId,
                 status: orderId || items.length > 0 ? "active" : "closed"
             };
@@ -199,7 +199,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         } catch (e) {
             console.error("Error saving active_order to localStorage", e);
         }
-    }, [items, totalItems, totalPrice, orderId]);
+    }, [items, totalItems, totalAmount, orderId]);
 
     return (
         <CartContext.Provider
@@ -211,7 +211,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 removeItem,
                 clearCart,
                 totalItems,
-                totalPrice,
+                totalAmount,
                 orderId,
                 updateOrderId,
                 isFullTrackingOpen,

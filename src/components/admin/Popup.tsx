@@ -415,7 +415,7 @@ const Popup: React.FC<Props> = ({
                   <div className="flex flex-col gap-3 md:col-span-2">
                     <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
                       <div className="relative group">
-                        <label className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-1 block">{t('common.takeaway') || "سعر السفري (اختياري)"}</label>
+                        <label className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-1 block">{t('common.price') || "السعر"}</label>
                         <input
                           className={inputClass}
                           placeholder={t('admin.item_price_placeholder')}

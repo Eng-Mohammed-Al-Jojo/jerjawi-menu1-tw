@@ -138,7 +138,7 @@ const SortableItem: React.FC<{
           </div>
 
           <div className="flex items-center gap-1.5 mt-2">
-            <span className="text-lg font-black text-primary">{item.price}</span>
+            <span className="text-lg font-black text-primary">{item.priceTw || item.price}</span>
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">₪</span>
           </div>
 
@@ -226,7 +226,6 @@ const ItemSection: React.FC<Props> = ({ categories, subcategories, items, setPop
   const [selectedSubcategory, setSelectedSubcategory] = useState("");
   const [itemNameAr, setItemNameAr] = useState("");
   const [itemIngredientsAr, setItemIngredientsAr] = useState("");
-  const [itemPrice, setItemPrice] = useState("");
   const [itemPriceTw, setItemPriceTw] = useState("");
   const [quickSearch, setQuickSearch] = useState("");
 
@@ -261,8 +260,8 @@ const ItemSection: React.FC<Props> = ({ categories, subcategories, items, setPop
     await push(ref(db, "items"), {
       nameAr: itemNameAr,
       ingredientsAr: normalizeIngredients(itemIngredientsAr),
-      price: itemPrice,
-      priceTw: itemPriceTw.trim() !== "" ? itemPriceTw : null,
+      price: itemPriceTw, // Sync to price as fallback
+      priceTw: itemPriceTw,
       categoryId: selectedCategory,
       subcategoryId: selectedSubcategory || null,
       visible: true,
@@ -273,7 +272,6 @@ const ItemSection: React.FC<Props> = ({ categories, subcategories, items, setPop
 
     setItemNameAr("");
     setItemIngredientsAr("");
-    setItemPrice("");
     setItemPriceTw("");
     setSelectedCategory("");
     setSelectedSubcategory("");
@@ -445,14 +443,13 @@ const ItemSection: React.FC<Props> = ({ categories, subcategories, items, setPop
           <div className="flex flex-col gap-3 md:col-span-2">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-sm md:text-lg font-bold uppercase tracking-[0.2em] text-gray-400 px-1">{t('common.takeaway') || "سعر السفري (اختياري)"}</label>
+                <label className="text-sm md:text-lg font-bold uppercase tracking-[0.2em] text-gray-400 px-1">{t('common.price') || "السعر"}</label>
                 <input
                   className="w-full h-14 bg-gray-50 border px-6 rounded-2xl text-sm md:text-base lg:text-md outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all border-gray-100"
                   placeholder={t('admin.item_price_placeholder')}
                   value={itemPriceTw}
                   onChange={(e) => setItemPriceTw(e.target.value)}
                 />
-
               </div>
             </div>
           </div>

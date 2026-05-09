@@ -14,7 +14,6 @@ export default function CartItem({ item }: { item: CartItemType }) {
         : (item.nameEn || item.nameAr || item.name);
 
     const lineTotal = item.selectedPrice * item.qty;
-    const priceLabel = item.selectedPriceType === "takeaway" ? "TW" : "DIN";
 
     return (
         <motion.div
@@ -38,9 +37,6 @@ export default function CartItem({ item }: { item: CartItemType }) {
                         {itemName}
                     </p>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-[9px] font-black text-primary bg-primary-50 border border-primary-100 px-1.5 py-0.5 rounded-full">
-                            {priceLabel}
-                        </span>
                         <span className="text-xs font-bold text-gray-400">{item.selectedPrice}</span>
                         <TbCurrencyShekel size={11} className="text-gray-400" />
                         {item.qty > 1 && (

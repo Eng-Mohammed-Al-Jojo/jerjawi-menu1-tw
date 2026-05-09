@@ -24,17 +24,17 @@ export default function MenuPage() {
   const [hasFeatured, setHasFeatured] = useState(false);
   const [featuredItems, setFeaturedItems] = useState<Item[]>([]);
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);
-  const [orderSystem, setOrderSystem] = useState(true);
+  const { orderSystem, setOrderSystem, setOrderModesConfig } = useMenuStore();
 
   useEffect(() => {
     const unsubscribe = FirebaseService.listen("settings/orderSystem", (value) => {
-      setOrderSystem(value ?? true);
+      setOrderSystem(value === true || value === "true" || value === 1);
     });
 
     // Sync Order Modes Config
     const unsubModes = FirebaseService.listen("settings/orderModes", (value) => {
       if (value) {
-        useMenuStore.getState().setOrderModesConfig(value);
+        setOrderModesConfig(value);
       }
     });
 
@@ -42,7 +42,7 @@ export default function MenuPage() {
       unsubscribe();
       unsubModes();
     };
-  }, []);
+  }, [setOrderSystem, setOrderModesConfig]);
 
   const handleLoadingChange = useCallback((loading: boolean) => {
     setIsLoading(loading);
@@ -137,11 +137,7 @@ export default function MenuPage() {
       </main>
 
       {/* Cart */}
-      {isDataReady && (
-        <div className="fixed bottom-0 right-6 z-50">
-          <CartButton />
-        </div>
-      )}
+      {isDataReady && <CartButton />}
 
       {/* Modals */}
       <FeaturedModal

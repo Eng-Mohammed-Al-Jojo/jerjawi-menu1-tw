@@ -496,7 +496,7 @@ export default function AdminOrdersPage() {
                                                     {/* TOTAL */}
                                                     <td className="px-8 py-6 text-center">
                                                         <span className="text-xl font-black text-primary tracking-tight">
-                                                            {order.totalPrice}<span className="text-xs ml-0.5 opacity-60">₪</span>
+                                                            {order.totalAmount}<span className="text-xs ml-0.5 opacity-60">₪</span>
                                                         </span>
                                                     </td>
 

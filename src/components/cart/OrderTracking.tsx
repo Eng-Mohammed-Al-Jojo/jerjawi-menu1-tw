@@ -192,8 +192,8 @@ export default function OrderTracking({ orderId, onClose, paymentRecord: initial
                                     {order.items?.map((item: any, i: number) => (
                                         <div key={i} className="flex justify-between items-center text-xs">
                                             <div className="flex gap-2 items-center">
-                                                <span className="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-black text-[10px] border border-primary/15">{item.qty}</span>
-                                                <span className="font-bold text-gray-700">{i18n.language === 'ar' ? item.nameAr : item.nameEn || item.nameAr}</span>
+                                                <span className="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-black text-[10px] border border-primary/15">{item.quantity}</span>
+                                                <span className="font-bold text-gray-700">{item.name || item.nameAr}</span>
                                             </div>
                                             <span className="font-mono text-gray-400 font-bold">{item.total}₪</span>
                                         </div>
@@ -201,7 +201,7 @@ export default function OrderTracking({ orderId, onClose, paymentRecord: initial
                                 </div>
                                 <div className="pt-3 border-t border-gray-100 flex justify-between items-center">
                                     <span className="text-sm font-black text-gray-500">{t('common.total')}</span>
-                                    <span className="text-2xl font-black text-primary">{order.totalPrice}₪</span>
+                                    <span className="text-2xl font-black text-primary">{order.totalAmount}₪</span>
                                 </div>
                             </div>
 

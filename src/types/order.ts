@@ -1,15 +1,16 @@
+import type { PriceType } from "../utils/priceUtils";
+
 export type OrderStatus = "pending" | "confirmed" | "preparing" | "ready" | "delivered" | "cancelled" | "archived";
 export type PaymentStatus = "paid" | "unpaid";
 export type OrderType = "in" | "out";
 
 export interface OrderItem {
     id: string;
-    nameAr: string;
-    nameEn?: string;
-    qty: number;
-    selectedPriceType?: "dineIn" | "takeaway";
+    name: string;
+    quantity: number;
     price: number;
     total: number;
+    selectedPriceType?: PriceType;
 }
 
 export interface CustomerData {
@@ -31,7 +32,7 @@ export interface Order {
     orderId: string;
     customer: CustomerData;
     items: OrderItem[];
-    totalPrice: number | string;
+    totalAmount: number;
     status: OrderStatus;
     paymentStatus?: PaymentStatus;
     orderType: OrderType;

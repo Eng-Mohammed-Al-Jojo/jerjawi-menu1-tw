@@ -101,7 +101,7 @@ export const MenuService = {
         categories: cats,
         subcategories: subs,
         items: its,
-        orderSystem: osData ?? true
+        orderSystem: osData === true || osData === "true" || osData === 1
       };
     };
 
@@ -194,7 +194,8 @@ export const MenuService = {
     });
 
     const unsubOs = onValue(ref(db, "settings/orderSystem"), (snap) => {
-      os = snap.val() ?? true;
+      const val = snap.val();
+      os = val === true || val === "true" || val === 1;
       osLoaded = true;
       checkAndNotify();
     });
