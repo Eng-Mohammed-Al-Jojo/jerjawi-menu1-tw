@@ -29,9 +29,9 @@ export default function CategoryNavigation({
   }, [activeId]);
 
   return (
-    <div className="relative mb-8 sm:mb-10">
-      <div className="overflow-x-auto no-scrollbar pb-2">
-        <div className="flex items-center gap-3 min-w-max px-1">
+    <div className="relative mb-3 sm:mb-4">
+      <div className="overflow-x-auto no-scrollbar pb-1.5">
+        <div className="flex items-center gap-1.5 min-w-max px-0.5">
           <TabButton
             id="all"
             label={t("common.all") || "الكل"}
@@ -78,23 +78,23 @@ function TabButton({
       ref={refProp || null}
       onClick={onClick}
       className={`
-        relative h-11 px-6 rounded-xl text-[13px] font-bold whitespace-nowrap
-        transition-all duration-300 flex items-center gap-2.5
+        relative h-8 px-3.5 rounded-lg text-xs font-bold whitespace-nowrap
+        transition-all duration-300 flex items-center gap-1.5
         ${isActive 
-          ? "text-white shadow-lg shadow-primary/20" 
+          ? "text-white shadow-md shadow-primary/20" 
           : "text-gray-500 bg-gray-50 hover:bg-gray-100 border border-transparent"
         }
       `}
     >
-      <span className="relative z-10 flex items-center gap-2">
-        {isAll ? <FaThLarge size={14} /> : <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-white" : "bg-primary"}`} />}
+      <span className="relative z-10 flex items-center gap-1.5">
+        {isAll ? <FaThLarge size={11} /> : <span className={`w-1 h-1 rounded-full ${isActive ? "bg-white" : "bg-primary"}`} />}
         {label}
       </span>
 
       {isActive && (
         <motion.div
           layoutId="activeTab"
-          className="absolute inset-0 bg-primary rounded-xl"
+          className="absolute inset-0 bg-primary rounded-lg"
           transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
         />
       )}

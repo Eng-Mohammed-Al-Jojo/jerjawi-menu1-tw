@@ -212,3 +212,36 @@ body {
 .swiper-button-prev:after {
   font-size: 18px !important;
 }
+
+/* ==========================================================
+   COMPACT DENSITY — mobile-first tightening (no dead space)
+   ========================================================== */
+.menu-wrapper {
+  --compact-pad: 0.75rem;
+}
+
+/* Keep tap targets ≥ 32px but remove oversized paddings on mobile */
+@media (max-width: 640px) {
+  .menu-wrapper .max-w-6xl,
+  .menu-wrapper .max-w-7xl {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* Any oversized rounded modal → compact */
+  .menu-wrapper [class*="rounded-[2.5rem]"],
+  .menu-wrapper [class*="rounded-[3rem]"],
+  .menu-wrapper [class*="rounded-4xl"],
+  .menu-wrapper [class*="rounded-3xl"] {
+    border-radius: 1rem !important;
+  }
+
+  .menu-wrapper [class*="p-8"],
+  .menu-wrapper [class*="p-10"] {
+    padding: 1rem !important;
+  }
+
+  .menu-wrapper [class*="space-y-6"] {
+    --tw-space-y-reverse: 0;
+  }
+}

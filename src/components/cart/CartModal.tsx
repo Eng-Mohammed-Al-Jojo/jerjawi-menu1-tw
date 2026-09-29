@@ -335,32 +335,32 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                     exit={{ y: "100%", opacity: 0.5 }}
                     transition={{ type: "spring", damping: 28, stiffness: 220 }}
                     className="
-                        relative w-full max-w-xl
+                        relative w-full max-w-md
                         h-[95vh] sm:h-auto sm:max-h-[90vh]
                         bg-white
-                        sm:rounded-4xl rounded-t-4xl
+                        sm:rounded-2xl rounded-t-2xl
                         shadow-[0_-8px_40px_rgba(53,81,82,0.15)]
                         overflow-hidden flex flex-col z-10
                         border border-primary-100
                     "
                 >
                     {/* Top color accent */}
-                    <div className="h-1 bg-linear-to-r from-primary via-primary-400 to-secondary shrink-0" />
+                    <div className="h-0.5 bg-linear-to-r from-primary via-primary-400 to-secondary shrink-0" />
 
                     {/* Header */}
-                    <div className="px-6 sm:px-8 pt-6 pb-5 flex items-center justify-between border-b border-gray-100 bg-white shrink-0">
+                    <div className="px-4 pt-4 pb-3 flex items-center justify-between border-b border-gray-100 bg-white shrink-0">
                         {/* Mobile drag handle */}
-                        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-12 h-1.5 bg-gray-100 rounded-full sm:hidden" />
+                        <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-9 h-1 bg-gray-100 rounded-full sm:hidden" />
 
-                        <div className="flex items-center gap-4">
-                            <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-primary to-primary-600 text-white flex items-center justify-center text-2xl shadow-xl shadow-primary/20 shrink-0">
+                        <div className="flex items-center gap-2.5">
+                            <div className="w-9 h-9 rounded-xl bg-linear-to-br from-primary to-primary-600 text-white flex items-center justify-center text-base shadow-md shadow-primary/20 shrink-0">
                                 {stepIcon}
                             </div>
                             <div>
-                                <h2 className="text-xl sm:text-2xl font-black text-gray-900 leading-tight tracking-tight">
+                                <h2 className="text-base font-black text-gray-900 leading-tight tracking-tight">
                                     {stepTitle}
                                 </h2>
-                                <p className="text-primary text-[11px] font-black uppercase tracking-[0.2em] mt-1 opacity-60">
+                                <p className="text-primary text-[10px] font-black uppercase tracking-[0.2em] mt-0.5 opacity-60">
                                     {items.length} {t('common.items')} • {totalAmount}₪
                                 </p>
                             </div>
@@ -368,21 +368,21 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
 
                         <button
                             onClick={onClose}
-                            className="w-11 h-11 flex items-center justify-center rounded-2xl bg-gray-50 text-gray-400 hover:text-secondary hover:bg-secondary-50 hover:rotate-90 transition-all border border-gray-100"
+                            className="w-8 h-8 flex items-center justify-center rounded-xl bg-gray-50 text-gray-400 hover:text-secondary hover:bg-secondary-50 hover:rotate-90 transition-all border border-gray-100"
                         >
-                            <FiX size={22} />
+                            <FiX size={16} />
                         </button>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="px-6 sm:px-8 py-3 flex items-center gap-2 bg-white shrink-0">
+                    <div className="px-4 py-2 flex items-center gap-1.5 bg-white shrink-0">
                         {STEPS.map((s, idx) => {
                             const isDone = idx < stepIdx;
                             const isActive = idx === stepIdx;
                             return (
                                 <div
                                     key={s}
-                                    className={`h-1.5 rounded-full flex-1 transition-all duration-500 ${isDone ? 'bg-primary' : isActive ? 'bg-primary-300' : 'bg-gray-100'
+                                    className={`h-1 rounded-full flex-1 transition-all duration-500 ${isDone ? 'bg-primary' : isActive ? 'bg-primary-300' : 'bg-gray-100'
                                         }`}
                                 />
                             );
@@ -392,7 +392,7 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                     {/* Scroll Content */}
                     <div
                         ref={scrollRef}
-                        className="flex-1 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-4 pb-32 bg-gray-50"
+                        className="flex-1 overflow-y-auto custom-scrollbar px-3 py-2.5 pb-24 bg-gray-50"
                     >
                         <AnimatePresence mode="wait">
                             {step === "items" ? (
@@ -401,43 +401,43 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
                                     initial={{ opacity: 0, x: isRtl ? 16 : -16 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, x: isRtl ? -16 : 16 }}
-                                    className="space-y-2.5"
+                                    className="space-y-2"
                                 >
                                     {items.length === 0 ? (
-                                        <div className="py-20 text-center flex flex-col items-center gap-4">
-                                            <div className="w-24 h-24 rounded-3xl bg-primary-50 border border-primary-100 flex items-center justify-center text-5xl">
+                                        <div className="py-10 text-center flex flex-col items-center gap-2.5">
+                                            <div className="w-14 h-14 rounded-2xl bg-primary-50 border border-primary-100 flex items-center justify-center text-3xl">
                                                 🛒
                                             </div>
-                                            <h3 className="text-xl font-black text-gray-900">{t('common.empty_cart')}</h3>
-                                            <p className="text-gray-400 text-sm font-bold max-w-[240px]">{t('common.add_items_desc')}</p>
+                                            <h3 className="text-base font-black text-gray-900">{t('common.empty_cart')}</h3>
+                                            <p className="text-gray-400 text-xs font-bold max-w-[240px]">{t('common.add_items_desc')}</p>
                                             <button
                                                 onClick={onClose}
-                                                className="mt-2 px-8 py-3 rounded-2xl bg-primary text-white font-black shadow-lg shadow-primary/20 hover:scale-105 transition-all"
+                                                className="mt-1 px-5 py-2 rounded-xl bg-primary text-white text-sm font-black shadow-md shadow-primary/20 hover:scale-105 transition-all"
                                             >
                                                 {t('common.back_to_menu')}
                                             </button>
                                         </div>
                                     ) : (
                                         <>
-                                            <div className="space-y-3">
+                                            <div className="space-y-2">
                                                 {items.map((item) => (
                                                     <CartItem key={item.priceKey} item={item} />
                                                 ))}
                                             </div>
                                             {/* Summary Card */}
-                                            <div className="mt-8 p-6 rounded-4xl bg-white border border-gray-100 shadow-soft relative overflow-hidden group">
-                                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-110 duration-700" />
+                                            <div className="mt-4 p-3.5 rounded-2xl bg-white border border-gray-100 shadow-soft relative overflow-hidden group">
+                                                <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full -mr-10 -mt-10 transition-transform group-hover:scale-110 duration-700" />
                                                 <div className="relative z-10 flex justify-between items-end">
-                                                    <div className="space-y-1">
+                                                    <div className="space-y-0.5">
                                                         <span className="text-gray-400 text-[10px] font-black uppercase tracking-[0.2em]">{t('common.total')}</span>
                                                         <div className="flex items-baseline gap-1">
-                                                            <span className="text-4xl font-black text-primary">{totalAmount}</span>
-                                                            <span className="text-lg font-black text-primary/50">₪</span>
+                                                            <span className="text-2xl font-black text-primary">{totalAmount}</span>
+                                                            <span className="text-sm font-black text-primary/50">₪</span>
                                                         </div>
                                                     </div>
                                                     <div className="text-right">
-                                                        <span className="block text-xs font-bold text-gray-400">{t('common.items')}</span>
-                                                        <span className="text-lg font-black text-gray-900">{items.length}</span>
+                                                        <span className="block text-[11px] font-bold text-gray-400">{t('common.items')}</span>
+                                                        <span className="text-base font-black text-gray-900">{items.length}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -493,16 +493,16 @@ export default function CartModal({ isOpen, onClose }: { isOpen: boolean; onClos
 
                     {/* Footer CTA */}
                     {step === "items" && items.length > 0 && (
-                        <div className="absolute bottom-0 inset-x-0 px-6 sm:px-8 pb-8 pt-16 bg-linear-to-t from-gray-50 via-gray-50/95 to-transparent pointer-events-none z-30">
+                        <div className="absolute bottom-0 inset-x-0 px-3 pb-4 pt-10 bg-linear-to-t from-gray-50 via-gray-50/95 to-transparent pointer-events-none z-30">
                             <button
                                 onClick={() => setStep("order")}
-                                className="pointer-events-auto w-full py-5 bg-primary text-white rounded-4xl font-black text-lg flex items-center justify-between px-8 shadow-premium hover:bg-primary-600 hover:scale-[1.02] active:scale-[0.98] transition-all border border-primary-400/20 group"
+                                className="pointer-events-auto w-full py-3 bg-primary text-white rounded-2xl font-black text-sm flex items-center justify-between px-4 shadow-premium hover:bg-primary-600 hover:scale-[1.02] active:scale-[0.98] transition-all border border-primary-400/20 group"
                             >
                                 <span className="tracking-tight">{t('common.order_now')}</span>
-                                <div className="flex items-center gap-4">
-                                    <span className="text-2xl font-black">{totalAmount}₪</span>
-                                    <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                                        <FiArrowRight className={isRtl ? "rotate-180" : ""} size={20} />
+                                <div className="flex items-center gap-2.5">
+                                    <span className="text-base font-black">{totalAmount}₪</span>
+                                    <div className="w-7 h-7 rounded-xl bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                                        <FiArrowRight className={isRtl ? "rotate-180" : ""} size={15} />
                                     </div>
                                 </div>
                             </button>

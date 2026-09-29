@@ -50,8 +50,8 @@ export default function GlassButton({ onClick, icon, label, variant = "primary",
       title={title}
       className={`
         relative overflow-hidden
-        flex items-center justify-center gap-2
-        w-12 h-12 rounded-2xl sm:rounded-2xl
+        flex items-center justify-center gap-1.5
+        w-9 h-9 rounded-xl
         backdrop-blur-xl border
         transition-all duration-300
         ${variants[variant]}
@@ -60,7 +60,7 @@ export default function GlassButton({ onClick, icon, label, variant = "primary",
     >
       <div className="absolute inset-0 bg-secondary" />
       <span className="relative z-10 text-white">{icon}</span>
-      {label && <span className="relative z-10 font-bold text-sm hidden sm:inline">{label}</span>}
+      {label && <span className="relative z-10 font-bold text-xs hidden sm:inline">{label}</span>}
     </motion.button>
   );
 }

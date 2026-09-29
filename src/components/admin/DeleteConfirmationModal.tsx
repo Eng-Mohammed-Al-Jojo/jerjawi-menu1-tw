@@ -16,7 +16,7 @@ export default function DeleteConfirmationModal({ isOpen, onClose, onConfirm, ti
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-100 flex items-center justify-center p-6">
+                <div className="fixed inset-0 z-100 flex items-center justify-center p-3">
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -29,47 +29,47 @@ export default function DeleteConfirmationModal({ isOpen, onClose, onConfirm, ti
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-md bg-white rounded-[3rem] border border-gray-100 shadow-premium overflow-hidden z-10 p-10 text-center"
+                        className="relative w-full max-w-xs bg-white rounded-2xl border border-gray-100 shadow-premium overflow-hidden z-10 p-5 text-center"
                     >
                         {/* Warning Icon */}
-                        <div className="w-24 h-24 bg-secondary/5 text-secondary rounded-4xl flex items-center justify-center mx-auto mb-8 text-4xl shadow-inner border border-secondary/10">
+                        <div className="w-14 h-14 bg-secondary/5 text-secondary rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner border border-secondary/10">
                             <FiAlertTriangle />
                         </div>
 
                         {/* Text */}
-                        <h3 className="text-3xl font-black text-gray-900 mb-4 tracking-tight">
+                        <h3 className="text-lg font-black text-gray-900 mb-2 tracking-tight">
                             {title}
                         </h3>
 
                         {details && (
-                            <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 mb-8 shadow-inner">
-                                <span className="text-xs font-black text-primary tracking-[0.2em] uppercase">{details}</span>
+                            <div className="bg-gray-50 p-2.5 rounded-xl border border-gray-100 mb-3 shadow-inner">
+                                <span className="text-[11px] font-black text-primary tracking-[0.2em] uppercase">{details}</span>
                             </div>
                         )}
 
-                        <div className="bg-secondary/5 p-5 rounded-2xl border border-secondary/10 mb-10">
-                            <p className="text-[11px] font-black text-secondary uppercase tracking-widest leading-relaxed">
+                        <div className="bg-secondary/5 p-3 rounded-xl border border-secondary/10 mb-4">
+                            <p className="text-[10px] font-black text-secondary uppercase tracking-widest leading-relaxed">
                                 ⚠️ {t('common.confirm_delete_extra') || "هذا الإجراء لا يمكن التراجع عنه وسيتم حذفه من القاعدة نهائياً"}
                             </p>
                         </div>
 
                         {/* Actions */}
-                        <div className="flex flex-col gap-4">
+                        <div className="flex flex-col gap-2">
                             <button
                                 onClick={() => {
                                     onConfirm();
                                     onClose();
                                 }}
-                                className="w-full py-5 bg-secondary text-white rounded-2xl font-black text-sm hover:bg-secondary/90 shadow-xl shadow-secondary/20 transition-all active:scale-95 flex items-center justify-center gap-3 uppercase tracking-widest"
+                                className="w-full py-2.5 bg-secondary text-white rounded-xl font-black text-[13px] hover:bg-secondary/90 shadow-lg shadow-secondary/20 transition-all active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest"
                             >
-                                <FiCheck size={20} />
+                                <FiCheck size={15} />
                                 {t('common.delete') || "تأكيد الحذف"}
                             </button>
                             <button
                                 onClick={onClose}
-                                className="w-full py-5 bg-gray-50 text-gray-400 border border-gray-100 rounded-2xl font-black text-sm hover:bg-gray-100 transition-all active:scale-95 flex items-center justify-center gap-3 uppercase tracking-widest"
+                                className="w-full py-2.5 bg-gray-50 text-gray-400 border border-gray-100 rounded-xl font-black text-[13px] hover:bg-gray-100 transition-all active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest"
                             >
-                                <FiX size={20} />
+                                <FiX size={15} />
                                 {t('common.cancel') || "إلغاء"}
                             </button>
                         </div>

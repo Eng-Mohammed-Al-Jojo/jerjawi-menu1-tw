@@ -65,18 +65,18 @@ export default function Footer() {
 
 
   return (
-    <footer className="w-full bg-(--menu-card-bg)/40 backdrop-blur-md border-t border-(--menu-border) px-4 py-3 md:px-6 md:py-4 mt-20 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
-      <div className="max-w-6xl mx-auto flex flex-col items-center gap-8">
+    <footer className="w-full bg-(--menu-card-bg)/40 backdrop-blur-md border-t border-(--menu-border) px-3 py-2.5 md:px-6 md:py-3 mt-10 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
+      <div className="max-w-6xl mx-auto flex flex-col items-center gap-4">
         <button
           type="button"
           onClick={() => setIsPaymentModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-(--menu-bg) border border-(--menu-border) text-(--menu-text) font-black text-sm hover:text-primary hover:border-primary transition-all shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-(--menu-bg) border border-(--menu-border) text-(--menu-text) font-black text-xs hover:text-primary hover:border-primary transition-all shadow-sm"
         >
-          <CreditCard size={18} />
+          <CreditCard size={14} />
           {t('footer.payment_methods')}
         </button>
 
-        <div className="flex flex-wrap justify-center gap-8 text-sm font-bold text-(--menu-text)">
+        <div className="flex flex-wrap justify-center gap-3 text-xs font-bold text-(--menu-text)">
           {footer.address && (
             <div className="flex items-center gap-2">
               <FaMapMarkerAlt className="text-primary" />
@@ -91,19 +91,19 @@ export default function Footer() {
           )}
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex gap-2.5">
           {socialIcons.map(({ Icon, url }, i) => url && (
             <a key={i} href={url} target="_blank" rel="noopener noreferrer"
-              className="w-10 h-10 rounded-xl flex items-center justify-center bg-(--menu-bg) border hover:border-secondary hover:text-primary border-primary text-secondary hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm hover:shadow-lg shadow-primary/20">
-              <Icon size={18} />
+              className="w-8 h-8 rounded-lg flex items-center justify-center bg-(--menu-bg) border hover:border-secondary hover:text-primary border-primary text-secondary hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm hover:shadow-lg shadow-primary/20">
+              <Icon size={14} />
             </a>
           ))}
         </div>
 
-        <div className="pt-8 border-t border-(--menu-border) w-full flex flex-col items-center gap-4">
+        <div className="pt-4 border-t border-(--menu-border) w-full flex flex-col items-center gap-2">
           <a href="https://engmohammedaljojo.vercel.app/" target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
-            <FaLaptopCode className="text-lg" />
+            className="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity">
+            <FaLaptopCode className="text-sm" />
             <div className="text-[10px] font-bold uppercase tracking-widest text-center">
               {t('footer.developed_by')} : Eng.<span className="text-(--menu-primary)">Mohammed El joujo</span>
             </div>

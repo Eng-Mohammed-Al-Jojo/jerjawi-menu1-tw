@@ -210,29 +210,29 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="max-w-6xl mx-auto px-4 sm:px-6 pb-24 pt-6"
+        className="max-w-6xl mx-auto px-3 sm:px-6 pb-16 pt-3"
       >
         <div className="flex flex-col">
           {/* Header Area */}
-          <div className="flex flex-col mb-8 gap-6">
+          <div className="flex flex-col mb-4 gap-3">
             {/* Search Bar */}
-            <div className="w-full max-w-2xl mx-auto relative group">
-              <div className="absolute right-5 top-1/2 -translate-y-1/2 text-(--menu-text-muted) group-focus-within:text-(--menu-primary) transition-colors">
-                <FiSearch size={22} />
+            <div className="w-full max-w-md mx-auto relative group">
+              <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-(--menu-text-muted) group-focus-within:text-(--menu-primary) transition-colors">
+                <FiSearch size={16} />
               </div>
               <input
                 type="text"
                 placeholder={t('common.search') || "ابحث عن طبقك المفضل..."}
                 value={searchTerm}
                 onChange={handleSearchChange}
-                className="w-full bg-(--menu-card-elevated) border border-(--menu-border) rounded-2xl py-4 pr-14 pl-6 text-[15px] font-medium focus:bg-(--menu-card-elevated) focus:border-(--menu-primary) focus:ring-4 focus:ring-[color-mix(in_srgb,var(--menu-primary)_14%,transparent)] outline-none transition-all shadow-soft text-right text-(--menu-text)"
+                className="w-full bg-(--menu-card-elevated) border border-(--menu-border) rounded-xl py-2 pr-10 pl-4 text-[13px] font-medium focus:bg-(--menu-card-elevated) focus:border-(--menu-primary) focus:ring-2 focus:ring-[color-mix(in_srgb,var(--menu-primary)_14%,transparent)] outline-none transition-all shadow-soft text-right text-(--menu-text)"
               />
               {searchTerm && (
                 <button
                   onClick={handleSearchClear}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-(--menu-card-bg) flex items-center justify-center text-(--menu-text-muted) hover:text-(--menu-text) transition-colors"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-(--menu-card-bg) flex items-center justify-center text-(--menu-text-muted) hover:text-(--menu-text) transition-colors"
                 >
-                  <FiX size={16} />
+                  <FiX size={13} />
                 </button>
               )}
             </div>
@@ -246,19 +246,19 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit="exit"
-                  className="grid grid-cols-1 md:grid-cols-2 gap-3"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-1.5"
                 >
                   {filteredItems.length > 0 ? (
                     filteredItems.map((item) => (
                       <ItemRow key={item.id} item={item} orderSystem={orderSystem} onClick={handleItemClick} onDetailsClick={onDetailsClick} />
                     ))
                   ) : (
-                    <div className="md:col-span-2 py-20 text-center flex flex-col items-center gap-4">
-                      <div className="w-24 h-24 rounded-3xl bg-(--menu-card-bg) border border-(--menu-border) flex items-center justify-center text-5xl">
+                    <div className="md:col-span-2 py-10 text-center flex flex-col items-center gap-2.5">
+                      <div className="w-14 h-14 rounded-2xl bg-(--menu-card-bg) border border-(--menu-border) flex items-center justify-center text-3xl">
                         🍽️
                       </div>
-                      <h3 className="text-xl font-black text-(--menu-text)">{t('menu.no_results') || "لا توجد نتائج"}</h3>
-                      <p className="text-(--menu-text-muted) text-sm font-bold max-w-xs mx-auto">
+                      <h3 className="text-base font-black text-(--menu-text)">{t('menu.no_results') || "لا توجد نتائج"}</h3>
+                      <p className="text-(--menu-text-muted) text-xs font-bold max-w-xs mx-auto">
                         {t('menu.no_results_desc') || "جرّب البحث باسم صنف آخر أو مكوّن مختلف."}
                       </p>
                     </div>
@@ -268,14 +268,14 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="py-24 flex flex-col items-center justify-center text-center"
+                  className="py-12 flex flex-col items-center justify-center text-center"
                 >
-                  <div className="w-24 h-24 rounded-full bg-(--menu-card-bg) border border-(--menu-border) flex items-center justify-center text-5xl mb-6">
+                  <div className="w-14 h-14 rounded-full bg-(--menu-card-bg) border border-(--menu-border) flex items-center justify-center text-3xl mb-3">
                     🍽️
                   </div>
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-(--menu-text)">{t('menu.empty_menu') || "القائمة قادمة قريباً"}</h3>
-                    <p className="text-(--menu-text-muted) max-w-xs mx-auto">
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-bold text-(--menu-text)">{t('menu.empty_menu') || "القائمة قادمة قريباً"}</h3>
+                    <p className="text-(--menu-text-muted) text-xs max-w-xs mx-auto">
                       {t('menu.empty_menu_desc') || "نحن نقوم بتجهيز تشكيلتنا اللذيذة. يرجى التحقق مرة أخرى قريباً."}
                     </p>
                   </div>
@@ -287,7 +287,7 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
                   animate={{ opacity: 1, y: 0 }}
                   exit="exit"
                   transition={{ duration: 0.3 }}
-                  className="space-y-4"
+                  className="space-y-2"
                 >
                   {availableCategories.map((cat, idx) => (
                     <CategorySection
@@ -310,9 +310,9 @@ export default function Menu({ onLoadingChange, onFeaturedCheck, onFeaturedItems
         {/* Floating Components */}
         <button
           onClick={() => setShowFeedbackModal(true)}
-          className="fixed bottom-6 right-6 w-14 h-14 bg-(--menu-primary) text-(--menu-card-elevated) rounded-2xl shadow-premium flex items-center justify-center z-40 hover:scale-110 active:scale-95 transition-transform"
+          className="fixed bottom-4 right-4 w-11 h-11 bg-(--menu-primary) text-(--menu-card-elevated) rounded-xl shadow-premium flex items-center justify-center z-40 hover:scale-110 active:scale-95 transition-transform"
         >
-          <FaCommentDots size={24} />
+          <FaCommentDots size={18} />
         </button>
 
         <FeedbackModal show={showFeedbackModal} onClose={() => setShowFeedbackModal(false)} orderSystem={orderSystem} />

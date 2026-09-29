@@ -71,24 +71,26 @@ const ItemRow = React.memo(({ item, orderSystem, onClick }: Props) => {
 
         {/* CONTENT */}
         <div className="flex-1 text-right overflow-hidden">
-          <h3 className="text-lg md:text-xl lg:text-xl font-bold text-(--menu-text) mb-1 leading-tight truncate">
+          <h3 className="text-[15px] md:text-base font-bold text-(--menu-text) mb-0.5 leading-tight truncate">
             {itemName}
           </h3>
-          <p className="text-[11px] md:text-xs lg:text-sm text-(--menu-text-muted) line-clamp-2 leading-relaxed font-medium">
+          <p className="text-[10px] md:text-[11px] text-(--menu-text-muted) line-clamp-2 leading-relaxed font-medium">
             {description}
           </p>
         </div>
 
         {/* PRICE + BUTTON */}
         <div className="flex flex-col items-end gap-1 shrink-0 min-w-[90px] pl-2">
-          <div className="flex flex-col items-end gap-1">
+          <div className="flex flex-wrap justify-end items-center gap-1 -translate-y-1 -translate-x-1">
             {priceOptions.length > 0 ? (
-              <div className="flex items-center gap-1 rounded-full bg-(--menu-surface) border border-(--menu-border) px-2.5 py-1">
-                <span className="text-(--menu-primary-800) font-black text-sm leading-none">
-                  {priceOptions.map((option) => option.price).join(", ")}
-                </span>
-                <span className="text-[10px] font-bold text-(--menu-primary-700)">₪</span>
-              </div>
+              priceOptions.map((option, idx) => (
+                <div key={`${option.price}-${idx}`} className="flex items-center gap-0.5 rounded-full bg-(--menu-surface) border border-(--menu-border) px-2 py-0.5">
+                  <span className="text-(--menu-primary-800) font-black text-xs leading-none">
+                    {option.price}
+                  </span>
+                  <span className="text-[8px] font-bold text-(--menu-primary-700)">₪</span>
+                </div>
+              ))
             ) : (
               <span className="text-[10px] font-bold text-(--menu-text-muted)">—</span>
             )}
